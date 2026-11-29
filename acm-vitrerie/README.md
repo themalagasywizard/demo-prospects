@@ -19,12 +19,12 @@ acm-vitrerie-demo/
 │  ├─ img/favicon.svg          logo (SVG)
 │  ├─ img/photos/              13 visuels d'illustration (WebP · 321 Ko au total)
 │  └─ js/main.js               animations, filtres, accordéon, formulaire
-├─ preview-email-hero.png      ← pièce jointe e-mail · 1200 × 973 px · 218 Ko
-├─ preview-email-mobile.png    ← pièce jointe e-mail · 390 × 1 477 px · 86 Ko
-├─ preview-email-full.png      ← pièce jointe e-mail · 1200 × 12 883 px · 913 Ko
-├─ preview-desktop-fullres.png rendu plein format 1440 px (archive, 1,7 Mo)
-├─ preview-mobile-fullres.png  rendu plein format 390 px (archive, 1,3 Mo)
-├─ preview-hero-fullres.png    rendu plein format 1440 px (archive, 280 Ko)
+├─ preview-email-hero.png      ← pièce jointe e-mail · 1200 × 855 px · 192 Ko
+├─ preview-email-mobile.png    ← pièce jointe e-mail · 390 × 1 477 px · 76 Ko
+├─ preview-email-full.png      ← pièce jointe e-mail · 1200 × 12 878 px · 901 Ko
+├─ preview-desktop-fullres.png rendu plein format 1440 px (archive, 1,1 Mo)
+├─ preview-mobile-fullres.png  rendu plein format 390 px (archive, 543 Ko)
+├─ preview-hero-fullres.png    rendu plein format 1440 px (archive, 232 Ko)
 └─ README.md
 ```
 
