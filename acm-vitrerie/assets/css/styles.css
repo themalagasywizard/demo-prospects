@@ -156,11 +156,10 @@ main,header,footer{position:relative;z-index:1;}
 
 /* Logo */
 .logo{display:flex;align-items:center;gap:12px;flex:0 0 auto;}
-.logo-mark{width:40px;height:40px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(14,159,173,.35));}
 .logo-txt{display:flex;flex-direction:column;line-height:1;}
 .logo-name{font-family:var(--fd);font-weight:800;font-size:19px;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);}
 .logo-sub{font-size:9.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-2);margin-top:5px;}
-@media (max-width:420px){.logo-sub{letter-spacing:.16em;font-size:8.5px;}.logo-mark{width:34px;height:34px;}}
+@media (max-width:420px){.logo-sub{letter-spacing:.16em;font-size:8.5px;}}
 
 /* Navigation */
 .nav{display:flex;align-items:center;gap:4px;margin-left:auto;}

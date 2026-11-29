@@ -158,10 +158,12 @@ Tous les points à/personnaliser sont signalés dans le code par le mot-clé **`
 - La carte de la zone d'intervention est un fond de carte OpenStreetMap, à jour au moment de la
   génération (29/11/2026). Elle est statique et hors ligne : si les communes desservies changent,
   seul le SVG est à refaire. La mention « © les contributeurs d'OpenStreetMap » doit rester visible.
-- **Pas de logo dans l'en-tête** : seul le nom « ACM Vitrerie » (et les enseignes « Artiverre ·
-  Bativerre ») est affiché. Le pictogramme de verre qui figurait auparavant était un placeholder
-  dessiné pour la démo — il a été retiré de l'en-tête, et c'est à l'atelier de fournir le vrai
-  logo. Le pied de page conserve pour l'instant le même pictogramme.
+- **Pas de logo dans l'en-tête ni dans le pied de page** : seul le nom « ACM Vitrerie » (et les
+  enseignes « Artiverre · Bativerre ») est affiché, en wordmark dans la police de marque. Le
+  pictogramme de verre qui figurait auparavant dans les deux emplacements était un placeholder
+  dessiné pour la démo : il a été retiré des deux côtés, et **remplacé par aucun symbole** — tout
+  symbole inventé resterait un logo que le titulaire devrait remplacer. Un commentaire HTML
+  clairement libellé dans le pied de page indique où insérer le vrai logo s'il est fourni.
 - Les avis affichés ne sont pas des maquettes : ce sont les **12 avis réellement publiés sur la fiche
   Google** de l'atelier (5,0/5 · 15 avis), transcrits verbatim. Les 3 avis restants de la fiche
   ne sont pas affichés ; ne jamais ajouter d'avis non réel.
