@@ -35,12 +35,43 @@ acm-vitrerie-demo/
 3. Chiffres clés (données registre uniquement)
 4. Prestations (8 cartes, visuel photo 4/3, icône SVG inline, halo suivant le curseur)
 5. Réalisations (galerie filtrable + comparateur avant / après) — **visuels de démonstration conservés**
-6. Zone d'intervention (pastilles cliquables + carte stylisée)
+6. Zone d'intervention (10 communes cliquables + **carte réelle** du Grand Lyon, voir ci-dessous)
 7. Méthode en 5 étapes + bande de texture + bandeau « En atelier » (3 photos)
 8. Formulaire de devis (validation front-end, confirmation)
 9. Témoignages (12 avis Google réels — mosaïque 3 colonnes, 1 colonne sur mobile)
 10. Questions fréquentes (accordéon)
 11. Bandeau d'appel à l'action + pied de page complet + mentions légales
+
+## Carte d'intervention (fond de carte réel)
+
+La section « Zone d'intervention » n'affiche plus une carte décorative : c'est une **vraie carte
+du Grand Lyon**, dessinée à partir des données **OpenStreetMap** et **intégrée en SVG dans la
+page** (63 Ko, aucun script de cartographie, aucune tuile, **zéro requête externe**).
+
+| Couche | Contenu | Source OSM |
+|---|---|---|
+| Communes | 58 contours réels, découpés sur la fenêtre de la carte | `boundary=administrative` / `admin_level=8` |
+| Cours d'eau | Rhône, Saône, Yzeron, canals de Miribel et de Jonage, lacs | `waterway=river`, `natural=water` |
+| Voirie | A6, A7, A42, A43, rocade (M6/M7), axes principaux | `highway=motorway` / `trunk` / `primary` |
+| Voies ferrées | lignes SNCF, tramway, métro | `railway=rail` / `tram` / `subway` |
+| Espaces verts | parcs de la métropole | `leisure=park` |
+
+- Projection Web Mercator (EPSG:3857), simplification Douglas-Peucker, coordonnées arrondies au
+  dixième de pixel : 63 Ko pour l'ensemble, contre 0 Ko pour la carte décorative d'avant.
+- Repères des 10 communes positionnés sur le **centroïde de leur polygone réel** (donc exacts) :
+  Lyon 4,8364 / 45,7549 · Villeurbanne 4,8890 / 45,7711 · Meyzieu 5,0063 / 45,7772…
+- Siège positionné sur l'adresse géocodée : **40 rue Maréchal Foch → 4,90535 / 45,75174**.
+- Contrôle géométrique automatisé : à 45,80° de latitude, la Saône est à 4,838 et le Rhône à 4,884 ;
+  à 45,76°, ils encadrent la presqu'île (4,829 et 4,839) ; l'ordre est correct du nord au sud
+  (Caluire, Rillieux, Villeurbanne, Bron, Vénissieux).
+- Interaction : cliquer une pastille **ou** une commune sur la carte met en évidence le contour,
+  le repère et la fiche descriptive. Les contours cliquables sont les 10 communes listées.
+- Mention visible en bas de carte : « © les contributeurs d'OpenStreetMap ».
+
+> ⚠️ **Bug corrigé au passage :** les pastilles de la zone d'intervention n'avaient jamais
+> fonctionné. `var pills = $('#pills .pill')` renvoyait **un seul** élément (querySelector) au lieu
+> d'une liste, et l'appel `.forEach` qui suit levait une TypeError dès le chargement de la page.
+> Corrigé en `$$('#pills .pill')` (querySelectorAll), tout comme `markers` et `communes`.
 
 ## Visuels photographiques (`assets/img/photos/`)
 
@@ -121,9 +152,12 @@ Tous les points à/personnaliser sont signalés dans le code par le mot-clé **`
 - Les visuels photographiques du bandeau, des prestations et de l'atelier sont des **illustrations
   générées par IA** (mention « Visuels d'illustration » sur la page). Les remplacer par les photos
   réelles de l'atelier et des chantiers.
-- Les compositions graphiques de la galerie et de la carte sont des illustrations vectorielles,
-  pas des photos de chantiers — **la galerie reste volontairement sans photo**, en attente des
-  vraies photos de chantiers d'ACM Vitrerie.
+- Les compositions graphiques de la galerie sont des illustrations vectorielles, pas des photos de
+  chantiers — **la galerie reste volontairement sans photo**, en attente des vraies photos de
+  chantiers d'ACM Vitrerie.
+- La carte de la zone d'intervention est un fond de carte OpenStreetMap, à jour au moment de la
+  génération (29/11/2026). Elle est statique et hors ligne : si les communes desservies changent,
+  seul le SVG est à refaire. La mention « © les contributeurs d'OpenStreetMap » doit rester visible.
 - Les avis affichés ne sont pas des maquettes : ce sont les **12 avis réellement publiés sur la fiche
   Google** de l'atelier (5,0/5 · 15 avis), transcrits verbatim. Les 3 avis restants de la fiche
   ne sont pas affichés ; ne jamais ajouter d'avis non réel.
@@ -152,8 +186,9 @@ Tous les points à/personnaliser sont signalés dans le code par le mot-clé **`
 | Note agrégée affichée | 5,0/5 · 15 avis sur Google + mention « Les avis ne sont pas vérifiés » |
 | Favicon | `assets/img/favicon.svg` chargée (888 octets) |
 | Mentions légales | bloc présent : ACM VITRERIE, SIREN, SIRET, NAF, TVA, dirigeant, enseignes |
-| **Poids total de la page** | **564 587 octets (~551 Ko)** |
+| **Poids total de la page** | **626 415 octets (~612 Ko)** — dont 63 Ko de carte SVG |
 | Plus grosse image | `hero-vitrine-dusk.webp` — 70 370 octets (68,7 Ko) |
+| Carte d'intervention | 58 communes, 52 cours d'eau, 586 voies routières, 335 voies ferrées · 10 communes cliquables (pastille **ou** contour) · 0 erreur JS |
 
 ### Poids : ce qui a été fait
 
@@ -171,7 +206,9 @@ polices (200 865 octets de woff2 encodés dans `styles.css`, soit 64,6 % du fich
   pour les cartes et l'atelier, 1600 × 900 pour le bandeau) — 683 Ko ramenés à 321 Ko.
 
 Il reste deux leviers si la page doit descendre encore : un `srcset` en 400/800 px pour les
-cartes (–100 Ko) et un WebP *AVIF* pour le bandeau (–25 Ko). Le site reste à 100 % hors ligne.
+cartes (–100 Ko) et un WebP *AVIF* pour le bandeau (–25 Ko). La carte SVG peut aussi être
+simplifiée davantage (–15 Ko) si l'on accepte des contours moins précis. Le site reste à 100 %
+hors ligne.
 
 ## Accessibilité
 

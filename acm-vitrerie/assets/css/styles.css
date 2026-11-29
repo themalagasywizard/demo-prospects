@@ -840,3 +840,14 @@ html.motion .hero-art{opacity:0;animation:hIn 1.1s var(--ease-out) .3s forwards;
 .illus-note{
   margin-top:26px;font-size:12.6px;color:var(--muted);font-style:italic;
 }
+
+/* ---------- 20.5 Carte d'intervention : fond de carte réel (OpenStreetMap) ---------- */
+.map-communes{pointer-events:none;}
+.map-commune{transition:fill .4s var(--ease),stroke .4s var(--ease);}
+.map-commune.is-town{pointer-events:auto;cursor:pointer;fill:#152C37;}
+.map-commune.is-town:hover{fill:#1C3D4A;}
+.map-commune.is-active{fill:#164653;stroke:#7FE3EC;stroke-width:1.4;}
+.marker text{paint-order:stroke;stroke:#0A1116;stroke-width:2.6px;stroke-linejoin:round;}
+.marker--hq circle.dot{fill:#E5A43C;}
+.marker--hq text{fill:#F3D6A2;font-size:10.4px;font-weight:700;}
+.map-credit{fill:#6E8290;font-family:var(--fb);font-size:8.6px;letter-spacing:.02em;}

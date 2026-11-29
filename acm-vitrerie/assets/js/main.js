@@ -260,6 +260,7 @@
 
   var pills   = $$('#pills .pill');
   var markers = $$('.map-wrap .marker');
+  var communes = $$('.map-wrap .map-commune[data-town]:not([data-town=""])');
   var zTitle = $('#zoneTitle'), zText = $('#zoneText'), zMeta = $('#zoneMeta');
   var mTown  = $('#mapTown'),  mNote  = $('#mapNote');
 
@@ -268,6 +269,7 @@
     if (!data) return;
     pills.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-town') === name); });
     markers.forEach(function (m) { m.classList.toggle('is-active', m.getAttribute('data-town') === name); });
+    communes.forEach(function (c) { c.classList.toggle('is-active', c.getAttribute('data-town') === name); });
     if (zTitle) zTitle.textContent = data.title;
     if (zText)  zText.textContent  = data.text;
     if (zMeta)  zMeta.textContent  = 'Enseigne : ACM VITRERIE – BATIVERRE · SIREN 808 431 985 · NAF 43.34Z';
@@ -281,6 +283,9 @@
   markers.forEach(function (m) {
     m.addEventListener('click', function () { selectTown(m.getAttribute('data-town')); });
     m.style.cursor = 'pointer';
+  });
+  communes.forEach(function (c) {
+    c.addEventListener('click', function () { selectTown(c.getAttribute('data-town')); });
   });
 
   /* ------------------------------------------------------------------
